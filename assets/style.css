@@ -6,7 +6,7 @@
   --head:"Anton","Impact","Haettenschweiler","Arial Narrow Bold",sans-serif;
   --lab:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Bitter",Georgia,"Times New Roman",serif;
-  --hazard:repeating-linear-gradient(-45deg,#fff 0 14px,#000 14px 28px);
+  --hazard:#fff;
   --wrap:1120px;
 }
 *{box-sizing:border-box}
@@ -519,3 +519,7 @@ footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
 .gx-y h3{margin:0;padding:20px 0 8px}
 .gx-y h3::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--tape);transform:rotate(45deg)}
 .gx-y ol{max-height:min(520px,70vh);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--tape) #111}
+
+/* contraste de las líneas blancas: negro sobre fondos claros (amarillo / blanco) */
+.btn::after,.nextdate::after,.news-card::before{background:#000}
+.paper+.tape,.tape:has(+.paper){background:#000}
