@@ -183,7 +183,13 @@ function ftProtectNames(root) {
     var pb = car.querySelector('.car-btn.p'), nb = car.querySelector('.car-btn.n');
     pb && pb.addEventListener('click', function () { step(-1); });
     nb && nb.addEventListener('click', function () { step(1); });
-    if (items.length < 2) { dwrap.hidden = true; pb && (pb.hidden = true); nb && (nb.hidden = true); }
+    function fit() {
+      var off = items.length < 2 || rail.scrollWidth <= rail.clientWidth + 4;
+      dwrap.hidden = off; pb && (pb.hidden = off); nb && (nb.hidden = off);
+    }
+    fit();
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(rail); else window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
   });
 
   /* ---------- record popups ---------- */

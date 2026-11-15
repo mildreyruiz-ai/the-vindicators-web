@@ -447,3 +447,75 @@ footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
 .news-soon{display:inline-block;margin:.4em 0 1em;padding:6px 12px;border:2px solid var(--ink);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .news-card+.news-card{margin-top:28px}
 .news-soon{margin-right:12px;vertical-align:middle}
+
+.tour-link{margin:14px 0 4px}
+
+/* gallery + tour page (desktop): only events with 1-2 photos share a row (2-up or 3-up); bigger ones keep their own row; phones stay stacked */
+@media (min-width:701px){
+.wrap:has(>.event){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:24px;align-items:start}
+.wrap:has(>.event)>*{grid-column:1/-1}
+.wrap:has(>.event)>.event:has([data-lb="latisana"]),.wrap:has(>.event)>.event:has([data-lb="shindy"]),.wrap:has(>.event)>.event:has([data-lb="casalecchio-1988"]),.wrap:has(>.event)>.event:has([data-lb="banale-1988"]),.wrap:has(>.event)>.event:has([data-lb="jesolo-1988"]),.wrap:has(>.event)>.event:has([data-lb="bragora-1988"]),.wrap:has(>.event)>.event:has([data-lb="ceregnago-1989"]),.wrap:has(>.event)>.event:has([data-lb="pedro-1989"]),.wrap:has(>.event)>.event:has([data-lb="caravate-1989"]),.wrap:has(>.event)>.event:has([data-lb="pesaro-1989"]){grid-column:span 3}
+}
+@media (min-width:901px){
+.wrap:has(>.event)>.event:has([data-lb="biko-1988"]),.wrap:has(>.event)>.event:has([data-lb="torre-1988"]),.wrap:has(>.event)>.event:has([data-lb="xmas-1988"]),.wrap:has(>.event)>.event:has([data-lb="sforzesco-1989"]),.wrap:has(>.event)>.event:has([data-lb="serra-1989"]),.wrap:has(>.event)>.event:has([data-lb="sanbenedetto-1989"]),.wrap:has(>.event)>.event:has([data-lb="fener-1989"]),.wrap:has(>.event)>.event:has([data-lb="pjazza-1989"]),.wrap:has(>.event)>.event:has([data-lb="scalzone-1989"]){grid-column:span 2}
+}
+
+.pl-h{margin:44px 0 6px}
+.plwrap{aspect-ratio:16/9;background:#000;margin-top:12px;max-width:1000px}
+.plwrap iframe{width:100%;height:100%;border:0;display:block}
+
+/* gallery tracklists: shrink to the longest title, same width for every row */
+.event .tracks.gal-tr{width:fit-content;min-width:min(100%,440px);max-width:100%}
+.event .gal-tr .nm{margin-right:18px}
+
+/* year timeline: big solid arrows, easy to spot */
+.yrs-arr{top:50%;bottom:auto;transform:translateY(-50%);width:44px;height:44px;justify-content:center;padding:0;background:var(--tape);color:#000;border:2px solid #000;box-shadow:0 0 0 2px var(--tape),0 4px 14px rgba(0,0,0,.6)}
+.yrs-arr.l{left:4px;padding:0;background:var(--tape)}
+.yrs-arr.r{right:4px;padding:0;background:var(--tape)}
+.yrs-arr svg{width:24px;height:24px;stroke-width:3.4}
+.yrs-arr:hover,.yrs-arr:focus-visible{background:#fff;color:#000}
+.yrs-arr:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+.yrs-arr.r.on svg{animation:yrsnudge 1.4s ease-in-out infinite}
+.yrs-arr.l.on svg{animation:yrsnudgel 1.4s ease-in-out infinite}
+}
+@keyframes yrsnudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+@keyframes yrsnudgel{0%,100%{transform:translateX(2px)}50%{transform:translateX(-3px)}}
+
+/* gallery timeline index */
+.event-head[id^=g-]{scroll-margin-top:130px}
+.gx{margin:0 0 clamp(36px,6vw,64px);border:2px solid var(--line);background:rgba(255,255,255,.02)}
+.gx>summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.gx>summary::-webkit-details-marker{display:none}
+.gx>summary::after{content:"–";margin-left:auto;font:700 1.4rem/1 var(--lab);color:var(--tape)}
+.gx:not([open])>summary::after{content:"+"}
+.gx-ts{font:400 clamp(1.5rem,3vw,2rem)/1 var(--head);text-transform:uppercase;letter-spacing:.02em}
+.gx-sub-t{color:var(--muted);font-size:.95rem}
+.gx-body{display:flex;align-items:flex-start;overflow-x:auto;padding:26px 20px 18px;scroll-snap-type:x proximity;scrollbar-color:var(--tape) #111}
+.gx-y{break-inside:auto;margin:0 0 18px}
+.gx-y h3{margin:14px 0 6px;font:700 1.15rem/1 var(--lab);letter-spacing:.14em;break-after:avoid}
+.gx-y h3 a{color:var(--tape);text-decoration:none}
+.gx-y ol{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.gx-y li{position:relative;display:flex;flex-direction:column;gap:4px;padding:6px 0;break-inside:avoid}
+.gx-y li::before{content:"";position:absolute;left:-26px;top:11px;width:10px;height:10px;background:#000;border:2px solid var(--muted);transform:rotate(45deg)}
+.gx-y li:hover::before{border-color:var(--tape);background:var(--tape)}
+.gx-i{display:flex;flex-direction:column;color:var(--paper);text-decoration:none;min-width:0}
+.gx-i:hover .gx-name,.gx-i:focus-visible .gx-name{color:var(--tape);text-decoration:underline;text-underline-offset:3px}
+.gx-name{font-weight:700}
+.gx-d{color:var(--muted);font-size:.85rem}
+.gx-m{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+.gx-m span{font:700 .72rem/1 var(--lab);letter-spacing:.06em;padding:3px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.gx-m .gx-a,.gx-m .gx-v{color:var(--tape);border-color:var(--tape)}
+.gx-m .gx-c{background:var(--tape);color:#000;border-color:var(--tape)}
+.gx-sub{list-style:none;margin:6px 0 4px;padding:0 0 0 16px;border-left:2px solid var(--tape)}
+.gx-sub li{padding:3px 0}
+.gx-sub li::before{left:-24px;top:9px;width:8px;height:8px}
+@media (max-width:700px){.gx>summary{padding:14px}.gx-body{padding:4px 14px 18px}}
+
+.car .dots{flex-wrap:wrap;max-width:100%;row-gap:6px}
+
+/* timeline reads left to right: one continuous strip, a column per year */
+.gx-y{flex:0 0 min(330px,84vw);margin:0;padding:0 30px 0 0;border-top:2px solid var(--line);position:relative;scroll-snap-align:start}
+.gx-y h3{margin:0;padding:20px 0 8px}
+.gx-y h3::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--tape);transform:rotate(45deg)}
+.gx-y ol{max-height:min(520px,70vh);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--tape) #111}
