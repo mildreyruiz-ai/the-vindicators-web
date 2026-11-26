@@ -523,3 +523,6 @@ footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
 /* contraste de las líneas blancas: negro sobre fondos claros (amarillo / blanco) */
 .btn::after,.nextdate::after,.news-card::before{background:#000}
 .paper+.tape,.tape:has(+.paper){background:#000}
+
+.press .clips{display:grid;gap:10px}
+.press .clips .clip:not(:first-child){opacity:.92}
