@@ -526,3 +526,11 @@ footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
 
 .press .clips{display:grid;gap:10px}
 .press .clips .clip:not(:first-child){opacity:.92}
+
+/* anti-overflow (mobile) */
+body{overflow-x:clip}
+.grid>*{min-width:0}
+img.collage{height:auto;max-width:min(520px,100%)!important}
+#band img.collage{max-width:min(420px,100%)!important}
+@media (min-width:761px){.pl-r .pl-card,.pl-l .pl-card{max-width:calc(100% - 14px)}}
+.news-card .yt img{max-width:none}
