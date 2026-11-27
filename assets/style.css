@@ -534,3 +534,5 @@ img.collage{height:auto;max-width:min(520px,100%)!important}
 #band img.collage{max-width:min(420px,100%)!important}
 @media (min-width:761px){.pl-r .pl-card,.pl-l .pl-card{max-width:calc(100% - 14px)}}
 .news-card .yt img{max-width:none}
+.count{flex-wrap:wrap}.count b{white-space:nowrap}
+@media (max-width:420px){.count b{font-size:2.3rem}}
