@@ -102,3 +102,5 @@ Sitio web oficial y bilingüe (italiano e inglés) de The Vindicators, publicado
 **Detalles técnicos:** HTML, CSS y JavaScript sin framework (31 KB de CSS y 19 KB de JS en todo el sitio); Cloudflare Pages con despliegue automático desde GitHub; vídeo propio exportado en horizontal y vertical con imagen de portada; YouTube que solo carga al hacer clic y usa el dominio sin cookies.
 
 **SEO y marketing:** hreflang, sitemap, datos estructurados (grupo, discos, concierto con entradas, FAQ), `llms.txt` para buscadores con IA, y una estrategia que combina la historia de la banda, las fechas de directo y la conexión con el sitio de Frigidaire Tango.
+
+
