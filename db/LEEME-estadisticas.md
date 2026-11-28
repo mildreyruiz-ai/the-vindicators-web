@@ -15,3 +15,5 @@ Notas
 - `functions/assets/audio/[[path]].js` hace que los audios admitan "saltar" con la barra del reproductor (HTTP Range).
 - Los temas se agrupan por disco según la carpeta del audio: `tar` = That's All Rock, `rr` = Roots Revolution, `mc` = Live at Monte Cruz, `gal` = galería.
 - Si no hay `LISTEN_DB`, la web funciona igual: simplemente no guarda nada.
+
+**Clave de solo lectura para el grupo:** crea una variable `VIEW_KEY` en este proyecto (Settings → Variables and secrets). Sirve solo para ver las estadísticas de este sitio en el panel.
