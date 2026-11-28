@@ -418,3 +418,52 @@ location.href='mailto:The%20Vindicators%20%3Cchichoi60@gmail.com%3E?subject='+en
   var cf = document.getElementById('cform');
   if (cf) cf.addEventListener('submit', function () { track('contact_form'); });
 })();
+
+/* Anonymous play counters for the site's own audio player (no cookies, no IP, no visitor id) -> POST /api/listen */
+(function () {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  var EP = '/api/listen', LANG = document.documentElement.lang === 'en' ? 'en' : 'it';
+  function send(o) {
+    o.lang = LANG; o.pg = location.pathname.slice(0, 120);
+    try { var j = JSON.stringify(o); if (!(navigator.sendBeacon && navigator.sendBeacon(EP, new Blob([j], { type: 'application/json' })))) fetch(EP, { method: 'POST', body: j, headers: { 'content-type': 'application/json' }, keepalive: true }); } catch (e) {}
+  }
+  function norm(u) { try { return decodeURIComponent(new URL(u, location.href).pathname.replace(/^\//, '')); } catch (e) { return ''; } }
+  var live = [];
+  function playingTitle() {
+    var box = document.querySelector('.tracks .aplayer'), li = box && box.closest('li'), n = li && li.querySelector('.nm');
+    return n ? n.textContent.trim().slice(0, 100) : '';
+  }
+  function watch(a) {
+    var s = null, last = 0;
+    function flush() {
+      if (!s) return; var x = s; s = null;
+      var done = x.done || (isFinite(a.duration) && a.duration > 0 && x.secs >= a.duration * 0.9);
+      if (x.secs >= 3 || done) send({ src: 'site', key: x.key, title: x.title, secs: Math.round(x.secs), maxpos: Math.round(x.max), dur: isFinite(x.dur) ? Math.round(x.dur) : 0, done: done ? 1 : 0 });
+    }
+    a._ftFlush = flush; live.push(a);
+    a.addEventListener('play', function () {
+      if (s) return; var p = norm(a.currentSrc || a.src); if (!p) return;
+      s = { key: 'a:' + p, title: playingTitle(), secs: 0, max: 0, dur: a.duration, done: false }; last = a.currentTime;
+    });
+    a.addEventListener('timeupdate', function () { if (!s) return; var d = a.currentTime - last; if (d > 0 && d < 1.5) s.secs += d; last = a.currentTime; if (a.currentTime > s.max) s.max = a.currentTime; if (isFinite(a.duration)) s.dur = a.duration; });
+    a.addEventListener('seeking', function () { last = a.currentTime; });
+    a.addEventListener('ended', function () { if (s) { s.done = true; s.max = s.dur || s.max; } flush(); });
+    a.addEventListener('pause', function () { if (!a.ended) flush(); });
+    a.addEventListener('emptied', flush);
+  }
+  var A = window.Audio;
+  if (A) { window.Audio = function (src) { var a = arguments.length ? new A(src) : new A(); try { watch(a); } catch (e) {} return a; }; window.Audio.prototype = A.prototype; }
+  window.addEventListener('pagehide', function () { live.forEach(function (a) { a._ftFlush(); }); });
+})();
+
+/* Anonymous page views (no cookies, no IP, no visitor id) -> POST /api/view. Read in the private dashboard. */
+(function () {
+  try {
+    var p = location.pathname;
+    if (/^\/(admin|club)(\/|$)/.test(p) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    var ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    if (ref === location.hostname) ref = '';
+    var j = JSON.stringify({ pg: p, lang: document.documentElement.lang === 'en' ? 'en' : 'it', ref: ref, w: window.innerWidth });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/api/view', new Blob([j], { type: 'application/json' })))) fetch('/api/view', { method: 'POST', body: j, headers: { 'content-type': 'application/json' }, keepalive: true });
+  } catch (e) {}
+})();
